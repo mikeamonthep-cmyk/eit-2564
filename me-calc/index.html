@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="คำนวณ M&amp;E"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0f3d5c"><title>การคำนวณงานระบบ M&amp;E</title>
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0f16);--card:light-dark(#eef2f6,#171c27);--ink:light-dark(#121722,#eef1f8);--mut:light-dark(#4c5566,#a9b2c4);--line:light-dark(#8a94a8,#5b667c);--bad:light-dark(#b3172f,#ff9aa5)}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans Thai","Leelawadee UI",Thonburi,sans-serif}
+#hd{background:#0f3d5c;color:#fff;padding:calc(env(safe-area-inset-top) + 26px) 20px 22px}#hd>div{max-width:440px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:14px 18px;align-items:center}#hd h1{font-size:28px;line-height:1.3;margin:0;text-wrap:balance}#hd p{margin:4px 0 0;font-size:16px}#hd img{width:92px;height:92px;border-radius:20px;border:1px solid #ffffff55}#net{grid-column:2;justify-self:end;display:grid;justify-items:center;gap:2px;border:1px solid #fff;border-radius:6px;padding:6px 10px;font-size:14px;line-height:1.3}#net svg{width:26px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#net .wx{display:none}#net.off .wx{display:block}#net.off .wa{display:none}
+main{width:min(100% - 32px,440px);margin:24px auto 40px;background:var(--card);padding:20px}h2{font-size:23px;line-height:1.35;margin:0 0 10px}label{display:block;font-weight:600;margin-bottom:6px}
+input,button{width:100%;min-height:50px;border-radius:6px;font:inherit}input{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}button{margin-top:12px;border:0;background:#0f3d5c;color:#fff;font-weight:600;cursor:pointer}button:disabled{opacity:.6}button.o{background:none;border:1px solid var(--line);color:var(--ink)}:focus-visible{outline:3px solid #f0a400;outline-offset:2px}
+.s{display:flex;align-items:center;gap:12px;min-height:44px;margin:6px 0 0}.s input{width:22px;min-height:22px;height:22px;margin:0}#m,#rm{margin:10px 0 0;color:var(--bad)}#m:empty,#rm:empty,#h:empty{display:none}#m.i{color:var(--mut)}#h{font-size:15px;color:var(--mut);margin:10px 0 0}
+details{margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:6px}summary{font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"";border:6px solid transparent;border-left:10px solid;border-right:0}details[open] summary::before{transform:rotate(90deg)}details p{font-size:15px;margin:8px 0}
+section{padding-top:12px;font-size:15px;color:var(--mut)}section p{margin:0}section button{font-size:16px}#ih{color:var(--ink)}#ih p{margin:12px 0 4px}#ih ol{margin:0;padding-left:22px}</style></head>
+<body><header id="hd"><div><div><h1>การคำนวณงานระบบ M&amp;E</h1><p>ไฟฟ้า ปรับอากาศ ประปา และสุขาภิบาล</p></div><img src="icon-192.png" alt="" width="92" height="92"><span id="net" role="status"><svg viewBox="0 0 24 22" aria-hidden="true"><path class="wa" d="M2 8a15 15 0 0 1 20 0M6 12.5a9 9 0 0 1 12 0"/><path class="wx" d="M4 3l16 16M2 8a15 15 0 0 1 5-3.200M12 4.200a15 15 0 0 1 10 3.800M6 12.500a9 9 0 0 1 4-2.200"/><circle cx="12" cy="18" r="1.600" fill="currentColor"/></svg><b>ออนไลน์</b></span></div></header>
+<main><form><h2>ใส่รหัสเปิดแอป</h2><label for="c" id="cl">รหัส</label><input id="c" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><label class="s"><input id="v" type="checkbox">แสดงรหัสที่พิมพ์</label><button>เปิดแอป</button></form><p id="m" role="alert"></p><p id="h"></p>
+<details id="fg"><summary>ลืมรหัส</summary><div id="fr" hidden><label for="rk">รหัสกู้คืน</label><input id="rk" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="o" id="rg">เปิดด้วยรหัสกู้คืน</button><p id="rm" role="alert"></p><p>โครงการในเครื่องไม่หาย แล้วตั้งรหัสใหม่ได้ทันที</p></div><p id="ft">ใช้รหัสที่ได้ในแชตพร้อมลิงก์ติดตั้ง</p></details>
+<section id="u"><p><span id="uv">Version 1.2</span> <span id="us"></span></p><button type="button" id="ub">อัปเดตล่าสุด</button></section><section id="ins" hidden><button type="button" class="o" id="ib">ติดตั้งลงเครื่องนี้</button><div id="ih" hidden></div></section></main>
+<script>(()=>{
+const $=i=>document.getElementById(i),un=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),
+rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},wr=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}},
+norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),recn=s=>s.replace(/[\s-]/g,'').toUpperCase(),
+stretch=async(t,s)=>crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:s,iterations:6e5},await crypto.subtle.importKey('raw',new TextEncoder().encode(t),'PBKDF2',false,['deriveBits']),256),
+wrap=async(t,key)=>{const s=crypto.getRandomValues(new Uint8Array(16)),i=crypto.getRandomValues(new Uint8Array(12)),k=await crypto.subtle.importKey('raw',await stretch(t,s),'AES-GCM',false,['encrypt']);return{s:b64(s),i:b64(i),c:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv:i},k,key))}},
+unwrap=async(t,o)=>{try{const k=await crypto.subtle.importKey('raw',await stretch(t,un(o.s)),'AES-GCM',false,['decrypt']);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(o.i)},k,un(o.c)))}catch{return null}},
+say=(t,i)=>{$('m').textContent=t;$('m').className=i?'i':''};
+let raw,reg=null;
+// รหัสเปิดแอปเปลี่ยนเมื่อ salt ของไฟล์เปลี่ยน เครื่องที่เคยเปิดด้วยรหัสเดิมต้องใส่รหัสใหม่หนึ่งครั้ง
+const sid=()=>b64(raw.slice(0,16)),was=()=>rd('load-calc-sid',rd('load-calc-got',null)?'O/F3p0UYLiTo3DDm9h8Lcw==':null),moved=()=>was()&&was()!=sid();
+const load=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw 0;raw=new Uint8Array(await r.arrayBuffer())};
+const open=async k=>{const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(16,28)},key,raw.slice(28));return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()};
+const run=(html,k,how)=>{if(moved())for(const x of['load-calc-key','load-calc-lock','load-calc-ks'])wr(x,null);wr('load-calc-sid',sid());const L=rd('load-calc-lock',null);if(L)wr('load-calc-seen',Date.now());
+ window.__ME={bid:'2c9f742339',ver:'1.2',how,reg:()=>reg,
+  setOwn:async(a,r)=>wr('load-calc-key',{a:await wrap(a,k),r:await wrap(r,k)}),clear:()=>{wr('load-calc-key',null);wr('load-calc-ks',null)},
+  keep:on=>wr('load-calc-ks',on?b64(k):null),test:async t=>{const s=await stretch(norm(t),raw.slice(0,16));return b64(s)==b64(k)},
+  hand:()=>{try{sessionStorage.setItem('load-calc-hand',b64(k))}catch{}}};
+ document.open();document.write(html);document.close();window.__MEI.on()};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(g=>reg=g).catch(()=>{});
+navigator.storage?.persist?.();
+// ปุ่มติดตั้งแบบเดียวกับแอป วสท. ถ้าเบราว์เซอร์ไม่เสนอเอง (มีแอป วสท. อยู่ในเครื่องแล้ว) บอกเมนูให้ติดตั้งเอง
+window.__MEI={e:null,how:()=>/Edg\//.test(navigator.userAgent)?['กดปุ่มจุดสามจุดมุมขวาบนของ Edge','เลือก "เครื่องมือเพิ่มเติม" (More tools) แล้วเลือก "แอป" (Apps)','กด "ติดตั้งไซต์นี้เป็นแอป" (Install this site as an app)']:/Chrome\//.test(navigator.userAgent)?['กดปุ่มจุดสามจุดมุมขวาบนของ Chrome','เลือก "แคสต์ บันทึก และแชร์" (Cast, save, and share)','กด "ติดตั้งหน้าเว็บเป็นแอป" (Install page as app) แล้วกดติดตั้ง']:['เปิดหน้านี้ด้วย Chrome หรือ Edge แล้วกดปุ่มติดตั้งอีกครั้ง'],
+ list(){return'<p>เบราว์เซอร์ไม่เปิดหน้าต่างติดตั้งให้ มักเพราะมีแอป วสท. ติดตั้งอยู่แล้ว ให้ติดตั้งจากเมนูแทน</p><ol>'+this.how().map(x=>'<li>'+x+'</li>').join('')+'</ol>'},
+ async go(){const e=this.e;if(!e)return false;this.e=null;e.prompt();await e.userChoice;return true}};
+const bip=e=>{e.preventDefault();window.__MEI.e=e;dispatchEvent(new Event('me-ins'))};window.__MEI.on=()=>addEventListener('beforeinstallprompt',bip);window.__MEI.on();
+// หน้าใส่รหัส: บอกรุ่น และอัปเดตได้โดยไม่ต้องใส่รหัสก่อน
+const S=$('us'),B=$('ub');let nv=null;const sign=y=>{const n=$('net');if(!n)return;n.className=y?'':'off';n.querySelector('b').textContent=y?'ออนไลน์':'ออฟไลน์'};sign(navigator.onLine);addEventListener('online',()=>chk());addEventListener('offline',()=>sign(false));
+const chk=async()=>{try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const v=await r.json();nv=v.b=='2c9f742339'?null:v;sign(true);$('uv').hidden=!!nv;S.textContent=nv?(nv.v=='1.2'?'มีอัปเดตใหม่ของ Version '+nv.v:'มี Version '+nv.v+' ให้อัปเดต')+' โครงการในเครื่องไม่หาย':'เป็นเวอร์ชันล่าสุดแล้ว'}catch{nv=null;sign(false);S.textContent='ออฟไลน์ ตรวจหาเวอร์ชันใหม่ไม่ได้'}};
+B.onclick=async()=>{B.disabled=true;S.textContent='กำลังตรวจหาเวอร์ชันใหม่';await chk();if(!nv){B.disabled=false;return}S.textContent='กำลังดาวน์โหลด Version '+nv.v;try{const g=reg||await navigator.serviceWorker.getRegistration();await g.update();const w=g.installing||g.waiting;if(!w)throw 0;if(w.state=='installing')await new Promise((a,z)=>w.addEventListener('statechange',()=>w.state=='installed'?a():w.state=='redundant'&&z()));navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});w.postMessage('go')}catch{B.disabled=false;S.textContent='ดาวน์โหลดไม่สำเร็จ ลองใหม่ในอีกไม่กี่นาที'}};chk();
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1,app=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
+if(!ios&&!app&&!/Electron/.test(navigator.userAgent)){$('ins').hidden=false;$('ib').onclick=async()=>{if(await __MEI.go())return;$('ih').innerHTML=__MEI.list();$('ih').hidden=false};addEventListener('appinstalled',()=>{const x=$('ins');if(x)x.innerHTML='<p>ติดตั้งแล้ว เปิดจากไอคอนได้เลย</p>'})}
+if(ios&&!app){$('ins').hidden=false;$('ib').onclick=()=>{$('ih').innerHTML='<ol><li>กดปุ่มแชร์ใน Safari</li><li>เลือก "เพิ่มไปยังหน้าจอโฮม"</li><li>เปิดจากไอคอนก่อนเริ่มทำโครงการ</li></ol>';$('ih').hidden=false}}
+(async()=>{const f=document.forms[0],b=f.querySelector('button');
+ if(!window.DecompressionStream||!window.crypto?.subtle){f.hidden=true;say('เครื่องนี้ใช้ระบบเก่าเกินไป ต้องเป็น iOS 16.4 ขึ้นไป หรือเบราว์เซอร์รุ่นใหม่');return}
+ let h=null;try{h=sessionStorage.getItem('load-calc-hand');sessionStorage.removeItem('load-calc-hand')}catch{}
+ const get=load('book.bin').catch(()=>load('book.bin?'+Date.now(),{cache:'no-store'}));
+ const L=rd('load-calc-lock',null),ks=rd('load-calc-ks',null);
+ if(!h&&ks){if(L&&L.w!='0'&&Date.now()-rd('load-calc-seen',0)<=L.w*6e4)h=ks;else wr('load-calc-ks',null)}
+ if(h){f.hidden=true;try{await get;return run(await open(un(h)),un(h),'hand')}catch{f.hidden=false}}
+ const note=()=>{if(!moved())return;$('h').textContent='รหัสเปิดแอปเปลี่ยนแล้ว ใส่รหัสใหม่แทนรหัสเดิม โครงการในเครื่องยังอยู่ครบ'};get.then(note,()=>{});
+ if(L){$('cl').textContent='รหัสที่คุณตั้งไว้';$('fr').hidden=!rd('load-calc-key',null)?.r;$('ft').textContent=($('fr').hidden?'':'ถ้าไม่มีรหัสกู้คืน ')+'ใส่รหัสที่ได้ตอนติดตั้งในช่องด้านบนได้ โครงการในเครื่องไม่หาย'}
+ $('rg').onclick=async()=>{const O=rd('load-calc-key',null),t=recn($('rk').value),M=$('rm'),B=$('rg');if(!t){M.textContent='ใส่รหัสกู้คืนก่อน';return}B.disabled=true;M.textContent='กำลังเปิด';try{await get}catch{B.disabled=false;M.textContent='โหลดแอปไม่ได้ ต่อเน็ตแล้วลองใหม่';return}const k=moved()?null:await unwrap(t,O.r);let html=null;if(k)try{html=await open(k)}catch{}B.disabled=false;if(!html){M.textContent='รหัสกู้คืนไม่ถูกต้อง';return}run(html,k,'rec')};
+ let bad=0,till=0;if(!ios)$('c').focus();$('v').onchange=e=>{$('c').type=e.target.checked?'text':'password'};
+ f.addEventListener('submit',async e=>{e.preventDefault();const t=$('c').value;if(till>Date.now()){say('ใส่ผิดหลายครั้ง รออีก '+Math.ceil((till-Date.now())/1000)+' วินาที');return}
+  b.disabled=true;say('กำลังเปิด',1);try{await get}catch{b.disabled=false;say('โหลดแอปไม่ได้ ครั้งแรกต้องต่อเน็ต แล้วลองเปิดใหม่');return}
+  note();const O=moved()?null:rd('load-calc-key',null);let k=null,how='';
+  if(O){k=await unwrap(t,O.a);if(k)how='own';else{k=await unwrap(recn(t),O.r);if(k)how='rec'}}
+  if(!k){k=new Uint8Array(await stretch(norm(t),raw.slice(0,16)));how='app'}
+  let html;try{html=await open(k)}catch{b.disabled=false;bad++;if(bad>=5){bad=0;till=Date.now()+3e4}say(L&&!moved()?'รหัสไม่ถูกต้อง ลองใหม่':'รหัสไม่ถูกต้อง ใช้รหัสที่ได้ในแชตพร้อมลิงก์ติดตั้ง เปิดได้แล้วจึงตั้งรหัสของคุณเอง');$('c').select();return}
+  run(html,k,how)})})()
+})()</script></body></html>
