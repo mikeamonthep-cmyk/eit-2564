@@ -1,4 +1,4 @@
-const V='eit64-8d6af13297',F={"index.html": "3f1852fb1b8bad3ae76eeb60ac9ce0e64391e0e3acd9b6a0ee6608a1906d356a", "book.bin": "61cb38bda29760b0146c72c30f5fa9d8b2e08aa087a732e80af5ebe75dad45c3", "manifest.webmanifest": "1393ae5576d289ca7b504ce64fb59aed9876cd1a5627827fda996eee41102087", "icon-180.png": "96fd21961bd0a67c6039252301b1a4d9831939c9c5f7790104fc45eb77a3a855", "icon-192.png": "b8b945abab255bf3a3f5d41a0d09d693de173de5e22f3edee6a744bbbc1d3282", "icon-512.png": "c6ba939e689cd631beebbe6e62c7dea1f50c9f33cdb00768a1e48599c53a9da1"};
+const V='eit64-4311ab899c',F={"index.html": "0e67ce96c8fe9f8e382ee25c7473e7672ce515d1422a4f51d3307583ac510933", "book.bin": "61cb38bda29760b0146c72c30f5fa9d8b2e08aa087a732e80af5ebe75dad45c3", "manifest.webmanifest": "7307c165cbb216e37cefe2ed5f5961df40ebc57deca90f47a0ca30b7ef63422d", "icon-180.png": "96fd21961bd0a67c6039252301b1a4d9831939c9c5f7790104fc45eb77a3a855", "icon-192.png": "b8b945abab255bf3a3f5d41a0d09d693de173de5e22f3edee6a744bbbc1d3282", "icon-512.png": "c6ba939e689cd631beebbe6e62c7dea1f50c9f33cdb00768a1e48599c53a9da1"};
 // every file is checked against its sum: a half-updated server can never leave a mixed copy on the phone
 const get=async(c,f)=>{const r=await fetch(f+'?'+F[f].slice(0,12),{cache:'reload'}),b=await r.arrayBuffer();
   const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');if(!r.ok||h!==F[f])throw Error('old '+f);
@@ -7,7 +7,7 @@ addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(Obj
 // a new version waits until the person taps update, or closes the app (the first install takes over at once)
 addEventListener('message',e=>{if(e.data==='go')skipWaiting()});
 // a tap on a notice brings the open app to the front, or opens it
-addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{const c=L.find(x=>x.url.startsWith(registration.scope)&&!other(x.url));return c?c.focus():clients.openWindow('./')}))});
+addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{const c=L.find(x=>x.url.startsWith(registration.scope)&&!other(x.url));return c?c.focus():clients.openWindow('./index.html')}))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('eit64-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 // saved copy first; fonts are kept the first time they load, also across versions
 // every sub-folder (me-calc/ meter/ solar/ math/ ...) is another app with its own worker: never answer for it
