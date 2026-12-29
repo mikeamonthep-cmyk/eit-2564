@@ -14,7 +14,7 @@ import argparse,base64,getpass,hashlib,json,os,re,secrets,sys
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.exceptions import InvalidTag
 ROOT=os.environ.get('EIT_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APPS={'eit':'','me':'me-calc/','meter':'meter/','solar':'solar/','math':'math/'}
+APPS={'eit':'','me':'me-calc/','meter':'meter/','solar':'solar/','math':'math/','daily':'daily/'}
 P=lambda *a:os.path.join(ROOT,*a)
 norm=lambda c:re.sub('[^a-z0-9]','',c.lower())
 kdf=lambda c,s:hashlib.pbkdf2_hmac('sha256',norm(c).encode(),s,600000)
@@ -34,7 +34,7 @@ def content(b,key):
     for e in s[0]:
         try:ck=AESGCM(key).decrypt(e[:12],e[12:],None)
         except InvalidTag:continue
-        return AESGCM(ck).decrypt(b[16:28],s[1],None)
+        return AESGCM(ck).decrypt(b[16:28],s[1],None) if s[1] else None  # daily มีเฉพาะซองกุญแจ ไม่มีเนื้อหา
     raise InvalidTag
 def load_people(owner):
     p=P('tools/people.bin')
@@ -55,7 +55,7 @@ def seal(app,owner,people,old=None):
         i=os.urandom(12);env.append(i+AESGCM(k).encrypt(i,ck,None))
     secrets.SystemRandom().shuffle(env)
     ids=sorted(base64.b64encode(hashlib.sha256(k+b'\1').digest()).decode()[:16] for k in keys)
-    return d,salt+iv+b'EIT2'+bytes([len(env)])+b''.join(env)+AESGCM(ck).encrypt(iv,z,None),ids
+    return d,salt+iv+b'EIT2'+bytes([len(env)])+b''.join(env)+(b'' if z is None else AESGCM(ck).encrypt(iv,z,None)),ids
 def commit(out):
     for d,b,ids in out:
         write(P(d+'book.bin'),b)
